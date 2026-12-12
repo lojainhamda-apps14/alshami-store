@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local database and uploaded photos (seed photos are kept)
+/prisma/dev.db*
+/public/uploads/*
+!/public/uploads/seed/
+!.env.example

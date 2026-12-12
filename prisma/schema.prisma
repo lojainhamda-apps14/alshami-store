@@ -1,0 +1,66 @@
+// Al-Shami wedding supplies store — data model (SQLite, local file prisma/dev.db).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id             String    @id @default(cuid())
+  name           String
+  description    String?
+  /// Shekels. Null = "price on request".
+  price          Float?
+  /// Shekels; shown as a discount when lower than price.
+  salePrice      Float?
+  /// JSON array of image URLs, first one is the cover.
+  images         String    @default("[]")
+  categoryId     String?
+  category       Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  /// Shown in "Most wanted" on the home page.
+  featured       Boolean   @default(false)
+  /// Customer can type names to print/embroider on it.
+  personalizable Boolean   @default(false)
+  active         Boolean   @default(true)
+  sortOrder      Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model Order {
+  id        String   @id @default(cuid())
+  number    Int      @unique
+  name      String
+  phone     String
+  city      String
+  address   String
+  note      String?
+  /// JSON array of { productId, name, price, qty, names }.
+  items     String
+  /// Null when some item has no price yet.
+  total     Float?
+  /// NEW · CONFIRMED · DELIVERED · CANCELLED
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+}
+
+/// Editable site content (home page sections, store info) as JSON, key "site".
+model Setting {
+  key   String @id
+  value String
+}
