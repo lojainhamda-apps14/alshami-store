@@ -10,6 +10,11 @@ import { whatsappLink } from "@/lib/content";
 
 type P = Promise<{ id: string }>;
 
+// Pre-build every product page (needed for the static site; new products still work locally).
+export async function generateStaticParams() {
+  return (await getProducts()).map((p) => ({ id: p.id }));
+}
+
 export async function generateMetadata({ params }: { params: P }): Promise<Metadata> {
   const p = await getProduct((await params).id);
   return { title: p?.name ?? "منتج" };

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { SESSION_COOKIE, verifySession } from "./session";
 
 export async function isAdmin(): Promise<boolean> {
+  if (process.env.STATIC_EXPORT === "1") return false; // static site: no admin, no cookies
   return verifySession((await cookies()).get(SESSION_COOKIE)?.value);
 }
 

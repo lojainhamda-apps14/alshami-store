@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useCart } from "./cart";
 import { cn } from "@/lib/cn";
+import { asset } from "@/lib/paths";
 
 type NavCat = { id: string; name: string; slug: string };
 
@@ -35,7 +36,7 @@ export function SiteHeader({ name, tagline, categories }: { name: string; taglin
         </nav>
 
         <div className="flex items-center gap-2">
-          <form action="/shop" className="relative hidden md:block">
+          <form action={asset("/shop/")} className="relative hidden md:block">
             <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
             <input name="q" placeholder="ابحثي عن منتج" className="h-11 w-48 rounded-full border border-line bg-blush/60 ps-9 pe-4 text-[14px] outline-none focus:border-wine" />
           </form>
@@ -52,7 +53,7 @@ export function SiteHeader({ name, tagline, categories }: { name: string; taglin
 
       {open && (
         <div className="border-t border-line bg-card px-4 pb-5 lg:hidden">
-          <form action="/shop" className="relative my-4">
+          <form action={asset("/shop/")} className="relative my-4">
             <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
             <input name="q" placeholder="ابحثي عن منتج" className="field ps-9" />
           </form>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { KoshaSlot } from "@/lib/content";
 import { KOSHA_DEFS, KOSHA_LAYERS } from "./kosha-art";
 import { withFlowers } from "./kosha-flowers";
+import { asset } from "@/lib/paths";
 
 export type KoshaPiece = { label: string; href: string };
 
@@ -40,7 +41,7 @@ export function KoshaScene({
         {photo ? (
           <div className="relative mx-auto aspect-[16/9] max-w-[1200px] overflow-hidden rounded-[28px] shadow-[0_24px_60px_-30px_rgba(46,14,22,0.45)]">
             { }
-            <img src={photo} alt={ariaLabel} className="absolute inset-0 h-full w-full object-cover" />
+            <img src={asset(photo)} alt={ariaLabel} className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-x-0 bottom-0 flex flex-wrap justify-center gap-2 bg-gradient-to-t from-black/45 to-transparent p-4 pt-16">
               {Object.entries(pieces).map(([slot, p]) => (
                 <Link key={slot} href={p!.href} className="kosha-chip">
@@ -68,7 +69,7 @@ export function KoshaScene({
               const showLabel = layer.label && !labelled.has(layer.slot);
               if (showLabel) labelled.add(layer.slot);
               return (
-                <a key={i} href={piece.href} aria-label={piece.label} className="kosha-piece">
+                <a key={i} href={asset(piece.href)} aria-label={piece.label} className="kosha-piece">
                   {art}
                   {showLabel && layer.label && <PieceLabel {...layer.label} text={`${piece.label} ${arrow}`} delay={layer.delay} cls={layer.cls} />}
                 </a>

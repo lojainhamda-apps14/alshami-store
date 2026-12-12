@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { cn } from "@/lib/cn";
+import { asset } from "@/lib/paths";
 
 /** Thin strip of short promises under the hero ("✦ Names embroidered · Delivery · …"). */
 export function PerksStrip({ lines }: { lines: string[] }) {
@@ -51,7 +52,7 @@ export function ArchesGrid({ id, title, text, tiles }: { id?: string; title: str
             <span className="relative block aspect-[4/5] overflow-hidden rounded-t-full rounded-b-2xl border-2 border-line bg-card">
               {c.image ? (
                  
-                <img src={c.image} alt={c.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={asset(c.image)} alt={c.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               ) : (
                 <span className="wedding-title absolute inset-0 grid place-items-center bg-[var(--blush)] text-6xl text-wine/40">{c.name.slice(0, 1)}</span>
               )}
@@ -83,7 +84,7 @@ export function PackagesGrid({ title, text, packs }: { title: string; text?: str
             >
               {p.image && (
                  
-                <img src={p.image} alt={p.title} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+                <img src={asset(p.image)} alt={p.title} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
               )}
               <div className="wedding-title px-2 text-[30px] leading-tight text-wine">{p.title}</div>
               {p.text && <p className="whitespace-pre-line px-2 text-[15px] leading-[1.9] text-muted">{p.text}</p>}

@@ -41,7 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 # local database and uploaded photos (seed photos are kept)
-/prisma/dev.db*
-/public/uploads/*
-!/public/uploads/seed/
+# The database and uploaded photos are committed: the GitHub Pages build reads them.
+/prisma/dev.db-journal
 !.env.example
+/.static-stash

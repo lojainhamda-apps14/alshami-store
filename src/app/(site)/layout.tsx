@@ -7,7 +7,6 @@ import { whatsappLink } from "@/lib/content";
 import { getCategories, getContent } from "@/lib/data";
 
 // Prices, stock and content change from the admin, so always render fresh.
-export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [c, cats, admin] = await Promise.all([getContent(), getCategories(), isAdmin()]);

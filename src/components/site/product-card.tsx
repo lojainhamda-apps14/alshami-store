@@ -7,6 +7,7 @@ import type { CardProduct } from "@/lib/data";
 import { money } from "@/lib/money";
 import { cn } from "@/lib/cn";
 import { useCart } from "./cart";
+import { asset } from "@/lib/paths";
 
 export function ProductCard({ p, admin }: { p: CardProduct; admin?: boolean }) {
   const cart = useCart();
@@ -22,7 +23,7 @@ export function ProductCard({ p, admin }: { p: CardProduct; admin?: boolean }) {
     <article className="group relative flex min-w-0 flex-col">
       <Link href={`/product/${p.id}`} className="relative block aspect-square overflow-hidden rounded-[20px] bg-blush">
         {p.image ? (
-          <img src={p.image} alt={p.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <img src={asset(p.image)} alt={p.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         ) : (
           <span className="title-script absolute inset-0 grid place-items-center text-6xl text-wine/30">{p.name.slice(0, 1)}</span>
         )}

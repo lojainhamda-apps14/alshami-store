@@ -5,6 +5,7 @@ import { Check, MessageCircle, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useCart } from "./cart";
 import { money } from "@/lib/money";
 import { cn } from "@/lib/cn";
+import { asset } from "@/lib/paths";
 
 type Prod = { id: string; name: string; image: string | null; price: number | null; salePrice: number | null; pay: number | null; personalizable: boolean };
 
@@ -84,7 +85,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
     <div className="flex flex-col gap-3">
       <div className="overflow-hidden rounded-3xl bg-blush">
         { }
-        <img src={images[i]} alt={name} className="aspect-square w-full object-cover" />
+        <img src={asset(images[i])} alt={name} className="aspect-square w-full object-cover" />
       </div>
       {images.length > 1 && (
         <div className="flex gap-2 overflow-x-auto">
@@ -97,7 +98,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
               className={cn("size-20 shrink-0 overflow-hidden rounded-xl border-2", n === i ? "border-wine" : "border-transparent")}
             >
               { }
-              <img src={src} alt="" className="size-full object-cover" />
+              <img src={asset(src)} alt="" className="size-full object-cover" />
             </button>
           ))}
         </div>

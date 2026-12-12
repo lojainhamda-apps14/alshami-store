@@ -1,18 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { CheckCircle2, Minus, Plus, Trash2 } from "lucide-react";
 import { useCart } from "./cart";
-import { placeOrder } from "@/app/actions/order";
 import { money } from "@/lib/money";
+import { asset } from "@/lib/paths";
 
-export function CartView() {
+// Checkout sends the whole order to the shop's WhatsApp (works on the static site too).
+export function CartView({ whatsapp }: { whatsapp: string }) {
   const cart = useCart();
-  const router = useRouter();
   const [error, setError] = useState("");
-  const [pending, start] = useTransition();
+  const [sent, setSent] = useState<string | null>(null);
+
+  if (sent)
+    return (
+      <div className="mx-auto mt-10 flex max-w-md flex-col items-center gap-4 text-center">
+        <CheckCircle2 size={56} className="text-wine" />
+        <p className="title-script text-[40px]">ألف مبروك!</p>
+        <p className="text-muted">انفتح واتساب وفيه تفاصيل طلبك، اكبسي «إرسال» وبنتواصل معك لتأكيده.</p>
+        <a href={sent} target="_blank" rel="noopener" className="btn btn-primary">إذا ما انفتح واتساب، اكبسي هون</a>
+        <Link href="/shop" className="text-wine underline">رجوع للمتجر</Link>
+      </div>
+    );
 
   if (!cart.ready) return <p className="mt-10 text-center text-muted">لحظة…</p>;
   if (!cart.lines.length)
@@ -25,13 +35,23 @@ export function CartView() {
 
   function submit(form: FormData) {
     setError("");
-    const data = Object.fromEntries(form.entries()) as Record<string, string>;
-    start(async () => {
-      const r = await placeOrder({ ...data, lines: cart.lines.map((l) => ({ productId: l.productId, qty: l.qty, names: l.names })) });
-      if (!r.ok) return setError(r.error);
-      cart.clear();
-      router.push(`/order/${r.id}`);
-    });
+    const f = (k: string) => String(form.get(k) ?? "").trim();
+    if (!/^[0-9+\-\s]{7,20}$/.test(f("phone"))) return setError("رقم الجوال مش صحيح");
+    if (!whatsapp) return setError("رقم واتساب المحل مش مضبوط");
+    const msg = [
+      "مرحبا، بدي أطلب:",
+      ...cart.lines.map((l) => `• ${l.name} × ${l.qty}${l.names ? ` (الأسماء: ${l.names})` : ""}${l.price != null ? ` = ${money(l.price * l.qty)}` : ""}`),
+      cart.total != null ? `المجموع: ${money(cart.total)}` : "المجموع: بنأكده معكم",
+      "",
+      `الاسم: ${f("name")}`,
+      `الجوال: ${f("phone")}`,
+      `العنوان: ${f("city")} – ${f("address")}`,
+      f("note") ? `ملاحظات: ${f("note")}` : "",
+    ].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
+    const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank", "noopener");
+    cart.clear();
+    setSent(url);
   }
 
   return (
@@ -41,7 +61,7 @@ export function CartView() {
           <li key={l.key} className="flex gap-4 py-5">
             <div className="size-24 shrink-0 overflow-hidden rounded-2xl bg-blush">
               { }
-              {l.image && <img src={l.image} alt="" className="size-full object-cover" />}
+              {l.image && <img src={asset(l.image)} alt="" className="size-full object-cover" />}
             </div>
             <div className="flex flex-1 flex-col gap-1">
               <Link href={`/product/${l.productId}`} className="font-bold hover:text-wine">{l.name}</Link>
@@ -72,9 +92,9 @@ export function CartView() {
           <span>المجموع</span>
           <span className="text-[22px] font-extrabold text-wine">{cart.total != null ? money(cart.total) : "بنأكده معك"}</span>
         </div>
-        <p className="text-[13px] text-muted">الدفع عند الاستلام. بنتواصل معك لتأكيد الطلب{cart.total == null ? " والسعر" : ""}.</p>
+        <p className="text-[13px] text-muted">الدفع عند الاستلام. الطلب بيوصلنا على واتساب وبنتواصل معك لتأكيده{cart.total == null ? " والسعر" : ""}.</p>
         {error && <p className="rounded-xl bg-danger/10 px-3 py-2 text-[14px] text-danger" role="alert">{error}</p>}
-        <button className="btn btn-primary justify-center" disabled={pending}>{pending ? "عم نبعت الطلب…" : "أكّدي الطلب"}</button>
+        <button className="btn btn-primary justify-center">أرسلي الطلب على واتساب</button>
       </form>
     </div>
   );

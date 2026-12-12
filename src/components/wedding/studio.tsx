@@ -7,6 +7,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
+import { asset } from "@/lib/paths";
 
 const PIECES = ["towel", "tarboush", "candle", "abaya", "sign"] as const;
 type Piece = (typeof PIECES)[number];
@@ -48,7 +49,7 @@ export function NamesStudio({
               <div className="flex flex-wrap justify-center gap-2.5">
                 {examples.map((e) => (
                    
-                  <img key={e.key} src={e.image} alt={e.title} title={e.title} className="h-[88px] w-[88px] rounded-2xl border-2 border-card object-cover" />
+                  <img key={e.key} src={asset(e.image)} alt={e.title} title={e.title} className="h-[88px] w-[88px] rounded-2xl border-2 border-card object-cover" />
                 ))}
               </div>
               <p className="text-[12px] text-muted">نماذج حقيقية من شغلنا</p>
